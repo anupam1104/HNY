@@ -148,13 +148,13 @@ async function startMusic(){
    if(!AudioContext)throw new Error("Web Audio is unavailable");
    audioContext=new AudioContext();
    masterGain=audioContext.createGain();
-   masterGain.gain.value=.8;
+   masterGain.gain.value=1;
    masterGain.connect(audioContext.destination);
   }
   await audioContext.resume();
   if(audioContext.state!=="running")throw new Error("Audio was blocked");
   masterGain.gain.cancelScheduledValues(audioContext.currentTime);
-  masterGain.gain.setTargetAtTime(.8,audioContext.currentTime,.05);
+  masterGain.gain.setTargetAtTime(1,audioContext.currentTime,.05);
   if(musicTimer===null){scheduleMusic();musicTimer=setInterval(scheduleMusic,500)}
   button.setAttribute("aria-pressed","true");
   button.textContent="♫ Music on";
@@ -170,7 +170,7 @@ function stopMusic(){
  button.setAttribute("aria-pressed","false");
  button.textContent="♫ Play happy music";
  if(masterGain)masterGain.gain.setTargetAtTime(.0001,audioContext.currentTime,.15);
- setTimeout(()=>{if(musicTimer===null&&masterGain)masterGain.gain.value=.8},180);
+ setTimeout(()=>{if(musicTimer===null&&masterGain)masterGain.gain.value=1},180);
 }
 document.getElementById("musicToggle").onclick=()=>{
  if(musicTimer===null)startMusic();else stopMusic();
